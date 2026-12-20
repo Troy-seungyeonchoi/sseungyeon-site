@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSEUNG.YEON</title>
+<meta name="claude:search" content="A minimal white photography portfolio website with a gallery that filters photos by Digital, B&W, Film and Experimental. Clicking a photo opens it full screen with previous and next controls. It works like a personal photo portfolio or photographer's site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">SSEUNG.YEON</a>
+  <nav>
+    <a href="#digital" data-cat="digital">DIGITAL</a>
+    <a href="#bw" data-cat="bw">B&amp;W</a>
+    <a href="#film" data-cat="film">FILM</a>
+    <a href="#experimental" data-cat="experimental">EXPERIMENTAL</a>
+  </nav>
+  <a class="about-link" href="about.html">ABOUT</a>
+</header>
+
+<main>
+  <div class="gallery" id="gallery"></div>
+</main>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lb-close">Close</button>
+  <button class="lb-prev" id="lb-prev">Prev</button>
+  <img id="lb-img" alt="">
+  <div class="caption" id="lb-caption"></div>
+  <button class="lb-next" id="lb-next">Next</button>
+</div>
+
+<footer>© SSEUNG.YEON</footer>
+
+<script src="photos.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

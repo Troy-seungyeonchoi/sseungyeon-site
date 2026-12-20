@@ -1,0 +1,132 @@
+/* ===== 기본 설정: 색과 글씨체는 여기서 한 번에 바꿀 수 있어요 ===== */
+:root {
+  --bg: #ffffff;
+  --ink: #111111;
+  --muted: #9a9a9a;
+  --font: "Inter", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  --gap: 18px;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 300 15px/1.6 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ===== 상단 바 ===== */
+header {
+  position: sticky; top: 0; z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 28px 40px;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(6px);
+}
+.logo {
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: .14em;
+}
+nav { display: flex; gap: 34px; }
+nav a, .about-link {
+  font-size: 13px;
+  letter-spacing: .04em;
+  color: var(--muted);
+  padding: 6px 0;
+  transition: color .2s;
+}
+nav a:hover, .about-link:hover,
+nav a.active, .about-link.active { color: var(--ink); }
+nav a.active { border-bottom: 1px solid var(--ink); }
+.about-link { justify-self: end; }
+
+/* ===== 갤러리 (벽돌형 배치) ===== */
+main { padding: 12px 40px 80px; }
+.gallery {
+  columns: 3;
+  column-gap: var(--gap);
+}
+.gallery figure {
+  margin: 0 0 var(--gap);
+  break-inside: avoid;
+  cursor: zoom-in;
+  overflow: hidden;
+  opacity: 0;
+  animation: fade .6s ease forwards;
+}
+.gallery img { width: 100%; height: auto; transition: opacity .3s; }
+.gallery figure:hover img { opacity: .85; }
+@keyframes fade { to { opacity: 1; } }
+
+/* ===== 사진 크게 보기 ===== */
+.lightbox {
+  position: fixed; inset: 0; z-index: 20;
+  display: none;
+  background: rgba(255,255,255,.98);
+  align-items: center; justify-content: center;
+  flex-direction: column;
+  padding: 60px 80px 40px;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-height: calc(100vh - 140px); width: auto; object-fit: contain; }
+.lightbox .caption { margin-top: 14px; font-size: 12px; color: var(--muted); letter-spacing: .04em; min-height: 1.6em; }
+.lightbox button {
+  position: absolute;
+  background: none; border: 0; cursor: pointer;
+  font: 300 13px var(--font); color: var(--muted);
+  padding: 14px; letter-spacing: .06em;
+}
+.lightbox button:hover { color: var(--ink); }
+.lb-close { top: 18px; right: 26px; }
+.lb-prev { left: 14px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 14px; top: 50%; transform: translateY(-50%); }
+
+/* ===== About 페이지 ===== */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 60px;
+  max-width: 1000px;
+  margin: 40px auto 0;
+  align-items: start;
+}
+.about img { width: 100%; height: auto; }
+.about h1 { font-weight: 400; font-size: 22px; letter-spacing: .06em; margin: 0 0 24px; }
+.about p { margin: 0 0 16px; max-width: 46ch; }
+.about dl { margin: 36px 0 0; display: grid; grid-template-columns: 110px 1fr; row-gap: 10px; font-size: 13px; }
+.about dt { color: var(--muted); }
+.about dd { margin: 0; }
+
+footer { padding: 30px 40px; font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+
+/* ===== 화면 크기별 조정 ===== */
+@media (max-width: 1000px) {
+  .gallery { columns: 2; }
+}
+@media (max-width: 700px) {
+  header { grid-template-columns: 1fr auto; row-gap: 14px; padding: 20px; }
+  nav { grid-column: 1 / -1; grid-row: 2; gap: 20px; flex-wrap: wrap; }
+  main { padding: 8px 20px 60px; }
+  .gallery { columns: 1; }
+  .about { grid-template-columns: 1fr; gap: 30px; margin-top: 10px; }
+  .lightbox { padding: 60px 16px 30px; }
+  .lb-prev, .lb-next { top: auto; bottom: 10px; transform: none; }
+  footer { padding: 20px; }
+}
+
+/* 메뉴 글씨 대문자 간격 */
+nav a, .about-link { letter-spacing: .1em; }
+.about dd a { border-bottom: 1px solid #ddd; }
+.about dd a:hover { border-color: var(--ink); }
+.about p[lang="ko"] { word-break: keep-all; }
+.about p.en { color: #6f6f6f; margin-top: 20px; }
